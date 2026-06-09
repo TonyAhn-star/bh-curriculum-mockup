@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BH Curriculum · p-Workbook Assignment</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><span class="mark"></span><span>BookHunters</span></div>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#" class="active"><span class="ic">▦</span>Curriculum<span class="chev">›</span></a>
+        <a href="#"><span class="ic">□</span>Classes</a>
+        <a href="#"><span class="ic">◇</span>Library</a>
+        <a href="#"><span class="ic">○</span>Reports</a>
+        <a href="#"><span class="ic">⚙</span>Settings</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>BH only Curriculum</h1>
+          <span class="campus">p-Workbook preset assignment</span>
+        </div>
+        <div class="right">
+          <button class="lang" type="button">EN <span>⌄</span></button>
+          <span class="bell">⌕</span>
+          <div class="avatar">T</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="missionrow">
+          <article class="card goalcard scope-card">
+            <div class="goalhead">
+              <div>
+                <div class="label">Assignment scope</div>
+                <div class="goal-main"><b id="selectedCount">6</b> students selected</div>
+              </div>
+              <div class="goal-deadline">
+                <span class="dday" id="statusBadge">Preset loaded</span>
+                <span class="ddl-date">Class or selected students</span>
+              </div>
+            </div>
+            <div class="goal-sec noline">
+              <div class="seg">
+                <div class="s"><b id="irCount">3</b><span><i class="dot fit"></i>IR assigned</span></div>
+                <div class="s"><b>Class</b><span><i class="dot above"></i>Editable</span></div>
+              </div>
+            </div>
+          </article>
+          <div class="header-actions">
+            <button class="btn" id="modifyButton" type="button">Modify preset</button>
+            <button class="btn primary" id="confirmButton" type="button">Confirm preset</button>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button">Assignment</button>
+          <button class="tab" type="button">Assigned Books</button>
+          <button class="tab" type="button">Reading Mission</button>
+        </div>
+
+        <section class="kpi-grid">
+          <article class="card selector-card">
+            <div class="section-head">
+              <div>
+                <div class="label">Class & preset</div>
+                <h2>Load preset curriculum</h2>
+              </div>
+              <span class="badge-live">PRESET</span>
+            </div>
+            <div class="selector-stack">
+              <div class="dropdown">
+                <button class="dd-btn" type="button" id="classButton"><span id="className">Buds Tue/Thu 5:30</span><span class="chev">⌄</span></button>
+                <div class="dd-menu" id="classMenu"></div>
+              </div>
+              <div class="dropdown">
+                <button class="dd-btn" type="button" id="workbookButton"><span id="workbookName">Reading Buds B3</span><span class="chev">⌄</span></button>
+                <div class="dd-menu" id="workbookMenu"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reading-mission-card">
+            <div class="section-head">
+              <div>
+                <div class="label">Reading Mission</div>
+                <h2>독서 미션 설정</h2>
+              </div>
+              <span class="dday" id="missionBadge">1 week</span>
+            </div>
+            <div class="mission-stats">
+              <div class="mission-stat"><span>독서 목표량</span><b id="missionGoal">20권</b></div>
+              <div class="mission-stat"><span>일정</span><b id="missionDuration">1주일</b></div>
+            </div>
+            <div class="ratebar"><i style="width:100%"></i></div>
+            <div class="rate-sub"><b>3 recommended books</b> are generated from assigned IR themes.</div>
+          </article>
+        </section>
+
+        <section class="card editor-panel" id="editorPanel" hidden>
+          <div class="section-head">
+            <div>
+              <div class="label">Admin edit</div>
+              <h2>Preset values</h2>
+            </div>
+            <span class="badge-live">CUSTOM</span>
+          </div>
+          <div class="edit-grid">
+            <label class="field">
+              <span>독서 목표량</span>
+              <input id="goalInput" type="number" min="1" step="1" />
+            </label>
+            <label class="field">
+              <span>일정</span>
+              <input id="durationInput" type="text" />
+            </label>
+          </div>
+          <div class="book-edit-list" id="bookEditList"></div>
+        </section>
+
+        <section class="assign-layout">
+          <article class="card roster-card">
+            <div class="section-head">
+              <div>
+                <div class="label">Class roster</div>
+                <h2>Students in selected class</h2>
+              </div>
+              <div class="roster-actions">
+                <button class="btn" id="selectAllButton" type="button">Select all</button>
+                <button class="btn" id="clearSelectionButton" type="button">Clear</button>
+              </div>
+            </div>
+            <div class="student-list" id="studentList"></div>
+          </article>
+
+          <article class="card plan-card">
+            <div class="section-head">
+              <div>
+                <div class="label">Preset assignment list</div>
+                <h2 id="planTitle">Reading Buds B3 curriculum</h2>
+              </div>
+              <span class="status-pill live">BH IR</span>
+            </div>
+
+            <div class="sub-title">Assigned books for IR</div>
+            <div class="book-table" id="assignedBooks"></div>
+
+            <div class="sub-title mission-title">Week 1 Reading Mission recommendations</div>
+            <div class="recommend-grid" id="recommendedBooks"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
